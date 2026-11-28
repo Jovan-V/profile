@@ -12,6 +12,9 @@
 
 * { box-sizing: border-box; }
 
+/* Text selection: the accent colour at half strength */
+::selection { background: color-mix(in srgb, var(--accent) 50%, transparent); }
+
 html { -webkit-text-size-adjust: 100%; }
 
 body {
@@ -158,6 +161,23 @@ li::before {
 @media (prefers-reduced-motion: reduce) {
   #loader path { animation: none; stroke-dashoffset: 0; }
 }
+
+/* Custom right-click menu (single Refresh option) */
+.ctx {
+  position: fixed; z-index: 200; min-width: 150px; padding: .35rem;
+  background: #fff; border: 1px solid #e3e3e3; border-radius: 8px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .12);
+  opacity: 0; transform: scale(.97); transform-origin: top left;
+  transition: opacity .12s ease, transform .12s ease;
+}
+.ctx.open { opacity: 1; transform: none; }
+.ctx[hidden] { display: none; }
+.ctx button {
+  display: block; width: 100%; padding: .45rem .6rem;
+  border: 0; border-radius: 5px; background: none;
+  font: 14px var(--font); color: var(--text); text-align: left; cursor: pointer;
+}
+.ctx button:hover, .ctx button:focus-visible { background: color-mix(in srgb, var(--accent) 12%, transparent); outline: none; }
 
 /* Printing / Save as PDF is blocked: the printout is blank */
 @media print {

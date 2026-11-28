@@ -139,5 +139,32 @@
     </section>
 
   </main>
+
+  <!-- Custom right-click menu with a single Refresh option. Right-clicking a link still opens the browser's own menu. -->
+  <div class="ctx" id="ctx" role="menu" hidden>
+    <button role="menuitem">Refresh</button>
+  </div>
+  <script>
+    (function () {
+      var menu = document.getElementById('ctx');
+      function close() { menu.classList.remove('open'); menu.hidden = true; }
+      document.addEventListener('contextmenu', function (e) {
+        if (e.target.closest('a, input, textarea')) return;
+        e.preventDefault();
+        menu.hidden = false;
+        // Place at the pointer, but keep it on screen
+        menu.style.left = Math.min(e.clientX, innerWidth - menu.offsetWidth - 8) + 'px';
+        menu.style.top = Math.min(e.clientY, innerHeight - menu.offsetHeight - 8) + 'px';
+        requestAnimationFrame(function () { menu.classList.add('open'); });
+      });
+      menu.querySelector('button').addEventListener('click', function () { location.reload(); });
+      // Close on any click elsewhere, Escape, scrolling, resizing or leaving the window
+      document.addEventListener('mousedown', function (e) { if (!menu.contains(e.target)) close(); });
+      addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+      addEventListener('scroll', close, { passive: true });
+      addEventListener('resize', close);
+      addEventListener('blur', close);
+    })();
+  </script>
 </body>
 </html>
