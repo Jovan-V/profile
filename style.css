@@ -32,28 +32,40 @@ body {
   padding: 3.5rem 1.5rem 4rem;
 }
 
-/* Header: round photo left, name right, rule underneath */
+/* Header: the teal underline runs under the photo, turns up its left side, across the top and down
+   the right, stopping just short of itself. A thin white gap separates the line from the photo. */
+:root { --frame-r: 20px; --frame-line: 2px solid var(--accent); --frame-gap: 2px; }
 .head {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 1.5rem;
-  padding-bottom: 0.4rem;
-  border-bottom: 1px solid var(--rule);
   margin-bottom: 2.5rem;
 }
 
-.photo {
-  width: 100px;
-  height: 100px;
-  border-radius: 50%;
-  border: 1px solid var(--accent);
-  object-fit: cover;
+.frame {
+  position: relative;
   flex-shrink: 0;
-  margin-bottom: -0.4rem;   /* sits on the rule, as in the PDF */
+  line-height: 0;
+  border: var(--frame-line);                                       /* bottom edge is the underline itself */
+  border-radius: var(--frame-r) var(--frame-r) 0 var(--frame-r);   /* rounded turns */
+  padding: var(--frame-gap);                                       /* white gap between line and photo */
+}
+/* Break the right side just above the underline, leaving the same gap */
+.frame::after {
+  content: ""; position: absolute; right: -2px; bottom: 0;
+  width: 2px; height: var(--frame-gap); background: var(--bg);
 }
 
-.head-text { text-align: right; }
+.photo {
+  display: block;
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: calc(var(--frame-r) - var(--frame-gap) - 2px) calc(var(--frame-r) - var(--frame-gap) - 2px) 0 calc(var(--frame-r) - var(--frame-gap) - 2px);
+}
+
+/* The underline carries on from the frame's bottom edge under the name */
+.head-text { flex: 1; text-align: right; padding: 0 0 .4rem 1.5rem; border-bottom: var(--frame-line); }
 
 .name {
   margin: 0;
@@ -108,10 +120,8 @@ li::before {
 /* Phones */
 @media (max-width: 560px) {
   .page { padding-top: 2rem; }
-  .head { flex-direction: column; align-items: center; text-align: center; gap: 1rem; padding-bottom: 1rem; }
-  .head-text { text-align: center; }
-  .photo { width: 120px; height: 120px; margin-bottom: 0; }
-  .name { font-size: 2rem; }
+  /* photo and name stay side by side, so the frame stays joined to the underline (also when zoomed in) */
+  .name { font-size: 1.7rem; }
   h2::before { width: 2.5rem; }
   p { text-align: left; }
 }
