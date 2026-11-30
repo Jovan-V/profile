@@ -12,6 +12,10 @@
   <noscript><style>#loader { display: none; }</style></noscript>
 </head>
 <body>
+  <!-- Background: triangle tessellation in faint grey lines, fixed behind the page (spec in sandbox/tessellation) -->
+  <svg id="tess-bg" aria-hidden="true"></svg>
+  <script src="tessellation.js"></script>
+  <script>Tessellation.background(document.getElementById('tess-bg'), { unit: 15, color: '#f3f3f3', width: 1 });</script>
   <!-- Loading screen: tide lines draw in over the page while it loads underneath -->
   <!-- Everything (lines, white bands, monogram) is drawn into this one SVG by the script below,
        so the exit can uncover the page, the box and the monogram in the same wave pattern -->
@@ -132,9 +136,10 @@
     <section>
       <h2>Facts</h2>
       <ul>
-        <li><span class="label">Education:</span> MEng in Civil, Structural and Environmental Engineering from the University of Cambridge, UK</li>
-        <li><span class="label">Father’s info:</span> Surya Varsani, MBA from the University of Warwick, UK</li>
-        <li><span class="label">Mother’s info:</span> Foram Varsani, MSc from St Bartholomew's Medical College, UK</li>
+        <li><span class="label">Education:</span> MEng in Civil, Structural and Environmental Engineering from the University of Cambridge</li>
+        <!-- <li><span class="label">Education:</span> MEng in from the University of Cambridge</li> -->
+        <li><span class="label">Father’s info:</span> Surya Varsani, MBA from the University of Warwick</li>
+        <li><span class="label">Mother’s info:</span> Foram Varsani, MSc from St Bartholomew's Medical College</li>
       </ul>
     </section>
 
