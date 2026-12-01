@@ -1,7 +1,6 @@
-/* Styled after the moderncv "casual" layout of Profile.pdf */
 :root {
   --accent: #1e626d;        
-  --accent-soft: #9fbcc1;   /* light bullet colour (accent at ~45%) */
+  --accent-soft: #9fbcc1;
   --text: #1a1a1a;
   --muted: #7a7a7a;
   --rule: #8a8a8a;
@@ -12,7 +11,6 @@
 
 * { box-sizing: border-box; }
 
-/* Text selection: the accent colour at half strength */
 ::selection { background: color-mix(in srgb, var(--accent) 50%, transparent); }
 
 html { -webkit-text-size-adjust: 100%; }
@@ -26,7 +24,6 @@ body {
   line-height: 1.6;
 }
 
-/* Triangle tessellation background, drawn by tessellation.js; stays put while the page scrolls */
 #tess-bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 
 .page {
@@ -35,8 +32,6 @@ body {
   padding: 3.5rem 1.5rem 4rem;
 }
 
-/* Header: the teal underline runs under the photo, turns up its left side, across the top and down
-   the right, stopping just short of itself. A thin white gap separates the line from the photo. */
 :root { --frame-r: 20px; --frame-line: 2px solid var(--accent); --frame-gap: 2px; }
 .head {
   display: flex;
@@ -49,11 +44,10 @@ body {
   position: relative;
   flex-shrink: 0;
   line-height: 0;
-  border: var(--frame-line);                                       /* bottom edge is the underline itself */
-  border-radius: var(--frame-r) var(--frame-r) 0 var(--frame-r);   /* rounded turns */
-  padding: var(--frame-gap);                                       /* white gap between line and photo */
+  border: var(--frame-line);
+  border-radius: var(--frame-r) var(--frame-r) 0 var(--frame-r);
+  padding: var(--frame-gap);
 }
-/* Break the right side just above the underline, leaving the same gap */
 .frame::after {
   content: ""; position: absolute; right: -2px; bottom: 0;
   width: 2px; height: var(--frame-gap); background: var(--bg);
@@ -67,7 +61,6 @@ body {
   border-radius: calc(var(--frame-r) - var(--frame-gap) - 2px) calc(var(--frame-r) - var(--frame-gap) - 2px) 0 calc(var(--frame-r) - var(--frame-gap) - 2px);
 }
 
-/* The underline carries on from the frame's bottom edge under the name */
 .head-text { flex: 1; text-align: right; padding: 0 0 .4rem 1.5rem; border-bottom: var(--frame-line); }
 
 .name {
@@ -79,11 +72,9 @@ body {
 .name .first { color: var(--muted); }
 .name .last  { color: var(--text); }
 
-
 a { color: var(--accent); text-decoration: none; }
 a:hover, a:focus-visible { text-decoration: underline; }
 
-/* Section titles with the coloured bar to their left */
 h2 {
   display: flex;
   align-items: center;
@@ -120,52 +111,39 @@ li::before {
 }
 .label { color: var(--text); }
 
-/* Phones */
 @media (max-width: 560px) {
   .page { padding-top: 2rem; }
-  /* photo and name stay side by side, so the frame stays joined to the underline (also when zoomed in) */
   .name { font-size: 1.7rem; }
   h2::before { width: 2.5rem; }
   p { text-align: left; }
 }
 
-/* Loading screen: white, with teal tide lines and a ringed JV monogram.
-   The script in index.html draws everything into the SVG. On exit, each line pulls away to the
-   right and its white band follows just behind, uncovering the page (and wiping away the box and
-   monogram) in the same wave pattern. */
 #loader {
   position: fixed; inset: 0; z-index: 100;
   background: #fff;
-  /* Safety net: if the script ever fails, the loader still gets out of the way */
   animation: loader-out .7s ease 6s forwards;
 }
 @keyframes loader-out { to { opacity: 0; visibility: hidden; } }
-/* During the exit the white bands cover the page instead, and the safety net is cancelled */
 #loader.leaving { background: transparent; animation: none; }
 #loader svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 #loader path {
   fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
-  /* pathLength="1" on each path, so the dash covers exactly one line's length */
   stroke-dasharray: 1 1.05; stroke-dashoffset: 1.02;
   animation: loader-draw 1.2s cubic-bezier(.45, .05, .25, 1) forwards;
 }
 @keyframes loader-draw { to { stroke-dashoffset: 0; } }
-#loader .monogram path { stroke-width: 7; }   /* in the monogram's own 500-unit drawing space */
-/* One wide white band under each line: together they cover the page until the exit moves them away */
+#loader .monogram path { stroke-width: 7; }
 #loader path.band { stroke: #fff; stroke-width: 80; stroke-linecap: butt; stroke-dashoffset: 0; animation: none; }
 
-/* Exit: lines keep drawing forward and pull away; each band follows 150 ms behind its line */
 @keyframes loader-undraw { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -1.02; } }
 #loader.leaving path { animation: loader-undraw .8s cubic-bezier(.55, 0, .75, .3) both; }
 #loader.leaving path.band { animation-delay: calc(var(--i) * 50ms + 150ms); }
-/* Monogram strokes pull away the same way, in the order they were drawn */
 #loader.leaving .monogram path { animation-duration: .6s !important; }
 #loader.leaving .monogram path:nth-child(1) { animation-delay: 450ms !important; }
 #loader.leaving .monogram path:nth-child(2) { animation-delay: 550ms !important; }
 #loader.leaving .monogram path:nth-child(3) { animation-delay: 700ms !important; }
 #loader.leaving .monogram path:nth-child(4) { animation-delay: 750ms !important; }
 #loader.leaving .monogram path:nth-child(5) { animation-delay: 850ms !important; }
-/* Each monogram copy is clipped to one row; its clip slides right in step with that row's band */
 @keyframes loader-wipe { to { transform: translateX(1673px); } }
 #loader.leaving .wipe {
   animation: loader-wipe .8s cubic-bezier(.55, 0, .75, .3) both;
@@ -175,7 +153,6 @@ li::before {
   #loader path { animation: none; stroke-dashoffset: 0; }
 }
 
-/* Custom right-click menu (single Refresh option) */
 .ctx {
   position: fixed; z-index: 200; min-width: 150px; padding: .35rem;
   background: #fff; border: 1px solid #e3e3e3; border-radius: 8px;
@@ -192,7 +169,41 @@ li::before {
 }
 .ctx button:hover, .ctx button:focus-visible { background: color-mix(in srgb, var(--accent) 12%, transparent); outline: none; }
 
-/* Printing / Save as PDF is blocked: the printout is blank */
+.photo { cursor: zoom-in; }
+.lb {
+  position: fixed; inset: 0; z-index: 300;
+  display: grid; grid-template-columns: 4.5rem 1fr 4.5rem; align-items: center;
+  background: rgb(10 20 22 / .88);
+  opacity: 0; transition: opacity .25s ease;
+}
+.lb.open { opacity: 1; }
+.lb:focus { outline: none; }
+.lb[hidden] { display: none; }
+.lb-fig { grid-column: 2; margin: 0; display: flex; justify-content: center; min-width: 0; }
+.lb-img {
+  display: block; max-width: 100%; max-height: calc(100vh - 4rem);
+  border-radius: 20px; box-shadow: 0 10px 40px rgb(0 0 0 / .4);
+  transition: opacity .2s ease;
+}
+.lb-img.fading { opacity: 0; }
+.lb button {
+  display: grid; place-items: center; width: 3rem; height: 3rem; padding: 0;
+  border: 0; border-radius: 50%; background: rgb(255 255 255 / .1); color: #fff; cursor: pointer;
+  transition: background .15s ease;
+}
+.lb button:hover, .lb button:focus-visible { background: rgb(255 255 255 / .22); outline: none; }
+.lb button svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.lb-prev { grid-column: 1; justify-self: center; }
+.lb-next { grid-column: 3; justify-self: center; }
+.lb.single .lb-prev, .lb.single .lb-next { visibility: hidden; }
+@media (max-width: 560px) {
+  .lb { grid-template-columns: 0 1fr 0; padding: 0 .75rem; }
+  .lb-prev, .lb-next { position: absolute; top: 50%; transform: translateY(-50%); background: rgb(0 0 0 / .35); }
+  .lb-prev { left: .75rem; } .lb-next { right: .75rem; }
+}
+@media (prefers-reduced-motion: reduce) { .lb, .lb-img { transition: none; } }
+  
+
 @media print {
   html, body { display: none !important; }
 }

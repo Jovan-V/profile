@@ -1,0 +1,9 @@
+#!/bin/sh
+# Runs before every push. Blocks the push if any photo in assets/ that is about to be pushed
+# still contains metadata (location, camera, date...), strips the photos, and asks for a commit.
+# Enabled with: git config core.hooksPath .githooks
+for py in python python3 py; do
+  if command -v "$py" >/dev/null 2>&1; then exec "$py" strip_metadata.py --pre-push; fi
+done
+echo "pre-push: Python not found, so photo metadata could not be checked. Push blocked." >&2
+exit 1
