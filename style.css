@@ -201,6 +201,8 @@ li::before {
   .lb-prev, .lb-next { position: absolute; top: 50%; transform: translateY(-50%); background: rgb(0 0 0 / .35); }
   .lb-prev { left: .75rem; } .lb-next { right: .75rem; }
 }
+.lb { touch-action: none; }
+.lb-img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 @media (prefers-reduced-motion: reduce) { .lb, .lb-img { transition: none; } }
   
 
